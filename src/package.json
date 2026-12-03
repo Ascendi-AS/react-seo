@@ -1,0 +1,35 @@
+{
+	"name": "@ascendi/seo",
+	"type": "module",
+	"sideEffects": false,
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsdown",
+		"typecheck": "tsc --noEmit",
+		"prepublishOnly": "pnpm typecheck && pnpm build"
+	},
+	"exports": {
+		".": "./dist/index.js",
+		"./next": "./dist/next.js",
+		"./package.json": "./package.json"
+	},
+	"peerDependencies": {
+		"next": ">=14",
+		"react": ">=18"
+	},
+	"peerDependenciesMeta": {
+		"next": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@types/react": "^19.3.3",
+		"next": "16.5.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"tsdown": "^0.23.8",
+		"typescript": "^7.0.2"
+	}
+}
