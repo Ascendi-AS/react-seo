@@ -13,6 +13,7 @@
 		"dist"
 	],
 	"scripts": {
+		"test": "vitest",
 		"build": "tsdown",
 		"typecheck": "tsc --noEmit",
 		"prepublishOnly": "pnpm typecheck && pnpm build"
