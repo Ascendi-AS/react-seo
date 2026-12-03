@@ -1,7 +1,9 @@
 {
-  "name": "@ascendi/seo",
+  "name": "@ascendi/seo-workspace",
   "private": true,
   "scripts": {
+    "next": "pnpm --filter next-16 dev",
+    "react": "pnpm --filter react-19 dev",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "packageManager": "pnpm@10.32.1"
