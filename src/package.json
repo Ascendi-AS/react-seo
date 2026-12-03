@@ -1,8 +1,9 @@
 {
 	"name": "@ascendi/seo",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"repository": "https://github.com/Ascendi-AS/react-seo",
 	"description": "",
+	"license": "MIT",
 	"publishConfig": {
 		"access": "public"
 	},
@@ -18,25 +19,18 @@
 	},
 	"exports": {
 		".": "./dist/index.js",
-		"./next": "./dist/next.js",
 		"./package.json": "./package.json"
 	},
 	"peerDependencies": {
-		"next": ">=14",
 		"react": ">=18"
-	},
-	"peerDependenciesMeta": {
-		"next": {
-			"optional": true
-		}
 	},
 	"devDependencies": {
 		"@types/react": "catalog:",
-		"next": "16.5.0",
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"tsdown": "^0.23.8",
-		"typescript": "catalog:"
+		"typescript": "catalog:",
+		"vitest": "catalog:"
 	},
 	"dependencies": {
 		"schema-dts": "catalog:"

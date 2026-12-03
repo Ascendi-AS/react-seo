@@ -2,8 +2,7 @@ import { defineConfig } from 'tsdown'
 
 export default defineConfig({
 	entry: {
-		index: 'adapters/react/index.tsx',
-		next: 'adapters/next/index.ts',
+		index: 'components/index.tsx',
 	},
 	unbundle: true,
 	format: ['esm'],

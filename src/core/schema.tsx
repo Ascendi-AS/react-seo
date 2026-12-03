@@ -8,7 +8,6 @@ export function JsonLd({ data }: { data: object }): JSX.Element {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }} />;
 }
 
-
 /**
  * Insert schema.org structured data as LD-JSON
  * 
