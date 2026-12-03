@@ -3,7 +3,9 @@
 	"version": "0.1.0",
 	"repository": "https://github.com/Ascendi-AS/react-seo",
 	"description": "",
-	"publishConfig": { "access": "public" },
+	"publishConfig": {
+		"access": "public"
+	},
 	"type": "module",
 	"sideEffects": false,
 	"files": [
@@ -35,5 +37,8 @@
 		"react-dom": "catalog:",
 		"tsdown": "^0.23.8",
 		"typescript": "catalog:"
+	},
+	"dependencies": {
+		"schema-dts": "catalog:"
 	}
 }

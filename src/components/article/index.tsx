@@ -1,9 +1,5 @@
-import type { JSX } from "react/jsx-runtime";
+import type { ArticleLeaf } from "schema-dts";
+import { createSchemaComponent, type SchemaComponent } from "../../core/schema";
 
-export default function Article(): JSX.Element {
-    return (
-        <div>
-            Hello World!
-        </div>
-    )
-}
+/** https://schema.org/Article */
+export const Article: SchemaComponent<ArticleLeaf> = createSchemaComponent("Article");

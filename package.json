@@ -2,6 +2,7 @@
   "name": "@ascendi/seo-workspace",
   "private": true,
   "scripts": {
+    "build": "pnpm --filter @ascendi/seo build",
     "push": "pnpm --filter @ascendi/seo publish",
     "next": "pnpm --filter next-16 dev",
     "react": "pnpm --filter react-19 dev",
