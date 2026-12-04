@@ -13,8 +13,11 @@
 		"dist"
 	],
 	"scripts": {
+		"generate": "node generate.ts",
+		"pretest": "pnpm generate",
 		"test": "vitest",
 		"build": "tsdown",
+		"pretypecheck": "pnpm generate",
 		"typecheck": "tsc --noEmit",
 		"prepublishOnly": "pnpm typecheck && pnpm build"
 	},
@@ -31,7 +34,8 @@
 		"react-dom": "catalog:",
 		"tsdown": "^0.23.8",
 		"typescript": "catalog:",
-		"vitest": "catalog:"
+		"vitest": "catalog:",
+		"yaml": "catalog:"
 	},
 	"dependencies": {
 		"schema-dts": "catalog:"

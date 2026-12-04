@@ -4,9 +4,12 @@
 components:
   Article:
   Breadcrumb:
-    required:
-      - itemListElement
+    type: BreadcrumbList
+    props:
+      itemListElement: readonly ListItem[]
 
 builders:
-  - Person
-  - ListItem
+  Person:
+  ListItem:
+    props:
+      position: number
