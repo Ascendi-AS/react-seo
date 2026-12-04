@@ -1,15 +1,235 @@
 # Features currently supported by Google
 # https://developers.google.com/search/docs/appearance/structured-data/search-gallery
+#
+# Components are top-level features. Props Google marks as required are made required
+# with NonNullable<…Leaf["prop"]>, which keeps the schema-dts type and drops only the "?".
+# Builders are the typed objects nested inside them (all props optional, except ListItem.position).
 
 components:
+  # Article: https://developers.google.com/search/docs/appearance/structured-data/article
+  # Also carries Speakable (speakable) and paywalled content (isAccessibleForFree, hasPart)
   Article:
+  NewsArticle:
+  BlogPosting:
+
+  # Breadcrumb: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
   Breadcrumb:
     type: BreadcrumbList
     props:
       itemListElement: readonly ListItem[]
 
+  # Carousel: https://developers.google.com/search/docs/appearance/structured-data/carousel
+  # Combine with Course, Movie, Recipe or Restaurant
+  Carousel:
+    type: ItemList
+    props:
+      itemListElement: readonly ListItem[]
+
+  # Course list: https://developers.google.com/search/docs/appearance/structured-data/course
+  Course:
+    props:
+      name: NonNullable<CourseLeaf["name"]>
+      description: NonNullable<CourseLeaf["description"]>
+
+  # Dataset: https://developers.google.com/search/docs/appearance/structured-data/dataset
+  Dataset:
+    props:
+      name: NonNullable<DatasetLeaf["name"]>
+      description: NonNullable<DatasetLeaf["description"]>
+
+  # Discussion forum: https://developers.google.com/search/docs/appearance/structured-data/discussion-forum
+  # Also requires one of text, image or video
+  DiscussionForumPosting:
+    props:
+      author: NonNullable<DiscussionForumPostingLeaf["author"]>
+      datePublished: NonNullable<DiscussionForumPostingLeaf["datePublished"]>
+  SocialMediaPosting:
+    props:
+      author: NonNullable<SocialMediaPostingLeaf["author"]>
+      datePublished: NonNullable<SocialMediaPostingLeaf["datePublished"]>
+
+  # Education Q&A: https://developers.google.com/search/docs/appearance/structured-data/education-qa
+  Quiz:
+    props:
+      hasPart: NonNullable<QuizLeaf["hasPart"]>
+
+  # Employer aggregate rating: https://developers.google.com/search/docs/appearance/structured-data/employer-rating
+  # Also requires one of ratingCount or reviewCount
+  EmployerAggregateRating:
+    props:
+      itemReviewed: NonNullable<EmployerAggregateRatingLeaf["itemReviewed"]>
+      ratingValue: NonNullable<EmployerAggregateRatingLeaf["ratingValue"]>
+
+  # Event: https://developers.google.com/search/docs/appearance/structured-data/event
+  Event:
+    props:
+      name: NonNullable<EventLeaf["name"]>
+      startDate: NonNullable<EventLeaf["startDate"]>
+      location: NonNullable<EventLeaf["location"]>
+
+  # Image metadata: https://developers.google.com/search/docs/appearance/structured-data/image-license-metadata
+  # Also requires one of creator, creditText, copyrightNotice or license
+  ImageObject:
+    props:
+      contentUrl: NonNullable<ImageObjectLeaf["contentUrl"]>
+
+  # Job posting: https://developers.google.com/search/docs/appearance/structured-data/job-posting
+  # Also requires jobLocation, or applicantLocationRequirements and jobLocationType for fully remote jobs
+  JobPosting:
+    props:
+      title: NonNullable<JobPostingLeaf["title"]>
+      description: NonNullable<JobPostingLeaf["description"]>
+      datePosted: NonNullable<JobPostingLeaf["datePosted"]>
+      hiringOrganization: NonNullable<JobPostingLeaf["hiringOrganization"]>
+
+  # Local business: https://developers.google.com/search/docs/appearance/structured-data/local-business
+  LocalBusiness:
+    props:
+      name: NonNullable<LocalBusinessLeaf["name"]>
+      address: NonNullable<LocalBusinessLeaf["address"]>
+  Restaurant:
+    props:
+      name: NonNullable<RestaurantLeaf["name"]>
+      address: NonNullable<RestaurantLeaf["address"]>
+
+  # Movie: https://developers.google.com/search/docs/appearance/structured-data/movie
+  Movie:
+    props:
+      name: NonNullable<MovieLeaf["name"]>
+      image: NonNullable<MovieLeaf["image"]>
+
+  # Organization: https://developers.google.com/search/docs/appearance/structured-data/organization
+  Organization:
+
+  # Product: https://developers.google.com/search/docs/appearance/structured-data/product
+  # Also requires one of review, aggregateRating or offers (snippet), or image and offers (merchant listing)
+  Product:
+    props:
+      name: NonNullable<ProductLeaf["name"]>
+  ProductGroup:
+    props:
+      name: NonNullable<ProductGroupLeaf["name"]>
+
+  # Profile page: https://developers.google.com/search/docs/appearance/structured-data/profile-page
+  ProfilePage:
+    props:
+      mainEntity: NonNullable<ProfilePageLeaf["mainEntity"]>
+
+  # Q&A: https://developers.google.com/search/docs/appearance/structured-data/qapage
+  QAPage:
+    props:
+      mainEntity: NonNullable<QAPageLeaf["mainEntity"]>
+
+  # Recipe: https://developers.google.com/search/docs/appearance/structured-data/recipe
+  Recipe:
+    props:
+      name: NonNullable<RecipeLeaf["name"]>
+      image: NonNullable<RecipeLeaf["image"]>
+
+  # Review snippet: https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+  # AggregateRating also requires one of ratingCount or reviewCount
+  Review:
+    props:
+      author: NonNullable<ReviewLeaf["author"]>
+      itemReviewed: NonNullable<ReviewLeaf["itemReviewed"]>
+      reviewRating: NonNullable<ReviewLeaf["reviewRating"]>
+  AggregateRating:
+    props:
+      itemReviewed: NonNullable<AggregateRatingLeaf["itemReviewed"]>
+      ratingValue: NonNullable<AggregateRatingLeaf["ratingValue"]>
+
+  # Software app: https://developers.google.com/search/docs/appearance/structured-data/software-app
+  # Also requires one of aggregateRating or review
+  SoftwareApplication:
+    props:
+      name: NonNullable<SoftwareApplicationLeaf["name"]>
+      offers: NonNullable<SoftwareApplicationLeaf["offers"]>
+  MobileApplication:
+    props:
+      name: NonNullable<MobileApplicationLeaf["name"]>
+      offers: NonNullable<MobileApplicationLeaf["offers"]>
+  WebApplication:
+    props:
+      name: NonNullable<WebApplicationLeaf["name"]>
+      offers: NonNullable<WebApplicationLeaf["offers"]>
+
+  # Speakable: https://developers.google.com/search/docs/appearance/structured-data/speakable
+  # Subscription and paywalled content: https://developers.google.com/search/docs/appearance/structured-data/paywalled-content
+  WebPage:
+
+  # Vacation rental: https://developers.google.com/search/docs/appearance/structured-data/vacation-rental
+  # Also requires latitude and longitude (or geo)
+  VacationRental:
+    props:
+      name: NonNullable<VacationRentalLeaf["name"]>
+      identifier: NonNullable<VacationRentalLeaf["identifier"]>
+      image: NonNullable<VacationRentalLeaf["image"]>
+      containsPlace: NonNullable<VacationRentalLeaf["containsPlace"]>
+
+  # Video: https://developers.google.com/search/docs/appearance/structured-data/video
+  VideoObject:
+    props:
+      name: NonNullable<VideoObjectLeaf["name"]>
+      thumbnailUrl: NonNullable<VideoObjectLeaf["thumbnailUrl"]>
+      uploadDate: NonNullable<VideoObjectLeaf["uploadDate"]>
+
 builders:
-  Person:
+  Accommodation:
+  AdministrativeArea:
+  AggregateOffer:
+  AggregateRating:
+  AlignmentObject:
+  Answer:
+  BedDetails:
+  Brand:
+  BroadcastEvent:
+  Clip:
+  Comment:
+  ContactPoint:
+  Country:
+  Course:
+  CourseInstance:
+  DataCatalog:
+  DataDownload:
+  DefinedRegion:
+  EducationalOccupationalCredential:
+  GeoCoordinates:
+  HowToSection:
+  HowToStep:
+  ImageObject:
+  InteractionCounter:
+  ItemList:
   ListItem:
     props:
       position: number
+  LocationFeatureSpecification:
+  MerchantReturnPolicy:
+  MonetaryAmount:
+  Movie:
+  NutritionInformation:
+  OccupationalExperienceRequirements:
+  Offer:
+  OfferShippingDetails:
+  OpeningHoursSpecification:
+  Organization:
+  PeopleAudience:
+  Person:
+  Place:
+  PostalAddress:
+  Product:
+  PropertyValue:
+  QuantitativeValue:
+  Question:
+  Rating:
+  Recipe:
+  Restaurant:
+  Review:
+  Schedule:
+  SeekToAction:
+  ShippingDeliveryTime:
+  SizeSpecification:
+  SpeakableSpecification:
+  UnitPriceSpecification:
+  VideoObject:
+  VirtualLocation:
+  WebPageElement:

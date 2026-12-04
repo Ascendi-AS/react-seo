@@ -1,8 +1,9 @@
 <picture>
-    <img alt="structured data explainer from google.com" width="100%" src="../.github/docs/structured-data-explainer.png.avif" />
+    <img alt="structured data explainer from google.com" width="100%" src="./.docs/structured-data-explainer.png.webp" />
 </picture>
 
 # Rich SEO Results
+React components for structured data (JSON-LD) that helps search engines understand your websites better.
 
 ## Basic Usage
 A good place to start is [google's guide](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) to see recommended
@@ -36,5 +37,11 @@ function App() {
 ```
 
 ## Future Work
-[ ] Zero-cost warnings for missing recommended props (NODE_ENV === "development" only)
-[ ] Handle multiple breadcrumb paths: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb#html_example
+- Zero-cost warnings for missing recommended props (NODE_ENV === "development" only)
+- Handle multiple breadcrumb paths: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb#html_example
+- Two or more types on one object, e.g. ["Product", "Car"] for ratings on cars
+- Support the math solver type
+- Support all subtypes (NewsArticle, Plumber, OnlineStore etc.) -> as extra prop or as separate components
+- Enforce "one of" rules
+- Describe in CONTRIBUTING.md how to use schema.yml
+- Refactor and clean up

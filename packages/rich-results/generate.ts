@@ -35,7 +35,7 @@ export function renderSchema(schema: Schema): Map<string, string> {
 			const used = props.flatMap(([, t]) => t.match(/\b[A-Z]\w*/g) ?? []).filter((t) => !BUILTINS.has(t));
 			const refs = [...new Set([`${type}Leaf`, ...used])];
 			const over = props.length ? `, { ${props.map(([k, t]) => `${k}: ${t}`).join("; ")} }` : "";
-			const base = `${kind}/${name[0].toLowerCase()}${name.slice(1)}`;
+			const base = `${kind}/${name}`;
 
 			index.push(`export * from "./${base}";`);
 			files.set(`${base}.${ext}`, `${HEADER}import type { ${refs.join(", ")} } from "schema-dts";
