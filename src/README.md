@@ -31,8 +31,8 @@ function App() {
 }
 ```
 
-## Helper Functions
+<!-- ## Helper Functions
 
 | Function | Description |
 |----------|-------------|
-|  Person  | Creates a `@type: Person` entry |
+|  Person  | Creates a `@type: Person` entry | -->

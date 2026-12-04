@@ -4,7 +4,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 
-import { Article, person } from '@ascendi/seo'
+import { Article, Breadcrumb, listItem, person } from '@ascendi/seo'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -24,6 +24,13 @@ function App() {
             person({ name: "Jane Doe", url: "https://example.com/profile/janedoe123"}),
             person({ name: "John Doe", url: "https://example.com/profile/johndoe123"}),
           ]}
+      />
+      <Breadcrumb
+        itemListElement={[
+          listItem({ position: 1, name: "Books", item: "https://example.com/books" }),
+          listItem({ position: 2, name: "Science Fiction", item: "https://example.com/books/sciencefiction" }),
+          listItem({ position: 3, name: "Award Winners" }),
+        ]}
       />
       <section id="center">
         <div className="hero">

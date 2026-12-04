@@ -1,0 +1,12 @@
+# Features currently supported by Google
+# https://developers.google.com/search/docs/appearance/structured-data/search-gallery
+
+components:
+  Article:
+  Breadcrumb:
+    required:
+      - itemListElement
+
+builders:
+  - Person
+  - ListItem
