@@ -8,10 +8,7 @@ export default defineConfig({
 	dts: true,
 	platform: 'neutral',
 	target: 'es2022',
-	// legacy: also write main/module/types for bundlers without `exports` support (webpack 4)
-	exports: { legacy: true },
+	exports: { legacy: true }, // webpack 4 support
 	checks: { moduleLevelDirective: false },
-	// Regenerate components/, builders/ and index.ts from schema.yaml
-	// (wrapped: tsdown passes its context as the first argument)
 	hooks: { 'build:prepare': () => generate() },
 })
