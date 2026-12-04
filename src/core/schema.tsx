@@ -28,7 +28,15 @@ export function JsonLd({ data }: { data: object }): JSX.Element {
  */
 /*#__NO_SIDE_EFFECTS__*/
 export function createSchemaComponent<T extends Typed, O = {}>(type: T["@type"]): SchemaComponent<T, O> {
-	return (props) => <JsonLd data={{ "@context": "https://schema.org", "@type": type, ...props }} />;
+	return (props) => <JsonLd data={pin({ "@context": "https://schema.org", "@type": type }, props)} />;
+}
+
+/**
+ * Merge props into head, keeping head's keys first in the output and head's values winning,
+ * so untyped data (e.g. `{...cmsData}`) can't override "@context" or "@type"
+ */
+function pin<H extends object>(head: H, props: object): H {
+	return { ...head, ...props, ...head };
 }
 
 export type SchemaBuilder<T extends Typed, O = {}> = (props: Override<T, O>) => Overridden<T, O>;
@@ -40,5 +48,5 @@ export type SchemaBuilder<T extends Typed, O = {}> = (props: Override<T, O>) => 
  */
 /*#__NO_SIDE_EFFECTS__*/
 export function createSchemaBuilder<T extends Typed, O = {}>(type: T["@type"]): SchemaBuilder<T, O> {
-	return (props) => ({ "@type": type, ...props }) as unknown as Overridden<T, O>;
+	return (props) => pin({ "@type": type }, props) as unknown as Overridden<T, O>;
 }

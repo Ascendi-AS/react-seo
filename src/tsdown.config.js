@@ -12,5 +12,6 @@ export default defineConfig({
 	exports: { legacy: true },
 	checks: { moduleLevelDirective: false },
 	// Regenerate components/, builders/ and index.ts from schema.yaml
-	hooks: { 'build:prepare': generate },
+	// (wrapped: tsdown passes its context as the first argument)
+	hooks: { 'build:prepare': () => generate() },
 })

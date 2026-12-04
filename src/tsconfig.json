@@ -9,7 +9,9 @@
 		"isolatedDeclarations": true,
 		"verbatimModuleSyntax": true,
 		"skipLibCheck": true,
-		"noEmit": true
+		"noEmit": true,
+		// for generate.ts and tests (TypeScript 6+ no longer loads @types/* automatically)
+		"types": ["node"]
 	},
-	"include": ["components", "builders", "core"]
+	"include": ["index.ts", "generate.ts", "components", "builders", "core", "tests"]
 }

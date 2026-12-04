@@ -1,135 +1,80 @@
-/**
- * Generates components/, builders/ and index.ts from schema.yaml.
- *
- * Runs before build, test and typecheck. Run it by hand with `pnpm generate`.
- */
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { parse } from "yaml";
 
-/** One entry in schema.yaml, keyed by its export name. An empty entry parses as null. */
-type Entry = {
-	/** schema.org type, when it differs from the entry's name */
-	type?: string;
-	/** Props whose types replace the ones in schema-dts, e.g. to make them required */
-	props?: Record<string, string>;
-} | null;
+export type Entry = { type?: string; props?: Record<string, string> } | null;
+export type Kind = "components" | "builders";
+export type Schema = Partial<Record<Kind, Record<string, Entry> | null>>;
 
-type Kind = "components" | "builders";
-type Schema = Partial<Record<Kind, Record<string, Entry>>>;
+const HEADER = "// Generated from schema.yaml. Do not edit.\n";
 
-type KindConfig = {
-	extension: string;
-	factory: string;
-	returnType: string;
-	exportName: (name: string) => string;
-};
+/** Global TypeScript types that may appear in prop types, but are not exported by schema-dts */
+const BUILTINS = new Set(["Array", "ReadonlyArray", "Readonly", "Record", "Partial", "Required", "Pick", "Omit", "NonNullable"]);
 
-const KINDS: Record<Kind, KindConfig> = {
-	components: {
-		extension: "tsx",
-		factory: "createSchemaComponent",
-		returnType: "SchemaComponent",
-		exportName: (name) => name,
-	},
-	builders: {
-		extension: "ts",
-		factory: "createSchemaBuilder",
-		returnType: "SchemaBuilder",
-		exportName: lowerFirst,
-	},
-};
+const KIND = {
+	components: { ext: "tsx", factory: "createSchemaComponent", T: "SchemaComponent", ident: (n: string) => n },
+	builders:   { ext: "ts",  factory: "createSchemaBuilder",   T: "SchemaBuilder",   ident: (n: string) => n[0].toLowerCase() + n.slice(1) },
+} as const;
 
-const SRC = new URL("./", import.meta.url);
-const HEADER = "// Generated from schema.yaml. Do not edit.";
+const KINDS = Object.keys(KIND) as Kind[];
 
-export function generate() {
-	const schema: Schema = parse(readFileSync(new URL("schema.yaml", SRC), "utf8"));
-	const exports: string[] = [];
+/**
+ * Render the generated sources for a schema, without touching the file system.
+ *
+ * @returns file contents by path, relative to the package root
+ */
+export function renderSchema(schema: Schema): Map<string, string> {
+	const files = new Map<string, string>();
+	const index: string[] = [];
 
-	for (const kind of Object.keys(KINDS) as Kind[]) {
-		exports.push(...generateKind(kind, schema[kind] ?? {}));
+	for (const kind of KINDS) {
+		const { ext, factory, T, ident } = KIND[kind];
+
+		for (const [name, e] of Object.entries(schema[kind] ?? {})) {
+			const type = e?.type ?? name;
+			const props = Object.entries(e?.props ?? {});
+			const used = props.flatMap(([, t]) => t.match(/\b[A-Z]\w*/g) ?? []).filter((t) => !BUILTINS.has(t));
+			const refs = [...new Set([`${type}Leaf`, ...used])];
+			const over = props.length ? `, { ${props.map(([k, t]) => `${k}: ${t}`).join("; ")} }` : "";
+			const base = `${kind}/${name[0].toLowerCase()}${name.slice(1)}`;
+
+			index.push(`export * from "./${base}";`);
+			files.set(`${base}.${ext}`, `${HEADER}import type { ${refs.join(", ")} } from "schema-dts";
+import { ${factory}, type ${T} } from "../core/schema";
+
+/** https://schema.org/${type} */
+export const ${ident(name)}: ${T}<${type}Leaf${over}> = ${factory}("${type}");
+`);
+		}
 	}
 
-	writeIfChanged(new URL("index.ts", SRC), lines(HEADER, ...exports.sort()));
+	files.set("index.ts", `${HEADER}${index.sort().join("\n")}\n`);
+	return files;
 }
 
-/** Writes one file per entry, removes files that left the schema, and returns their index.ts export lines */
-function generateKind(kind: Kind, entries: Record<string, Entry>): string[] {
-	const dir = new URL(`${kind}/`, SRC);
-	mkdirSync(dir, { recursive: true });
+/** Write a file only if its contents changed, so watchers and incremental builds are not triggered needlessly */
+function write(path: URL, content: string): void {
+	let cur: string | undefined;
+	try { cur = readFileSync(path, "utf8"); } catch {}
+	if (cur !== content) writeFileSync(path, content);
+}
 
-	const written = new Set<string>();
-	const exports: string[] = [];
+/**
+ * Generate components/, builders/ and index.ts from schema.yaml,
+ * deleting generated files whose entry was removed from the schema.
+ *
+ * @param root directory holding schema.yaml, as a file URL ending in "/"
+ */
+export function generate(root: URL = new URL("./", import.meta.url)): void {
+	const schema: Schema = parse(readFileSync(new URL("schema.yaml", root), "utf8")) ?? {};
+	const files = renderSchema(schema);
 
-	for (const [name, entry] of Object.entries(entries)) {
-		const basename = lowerFirst(name);
-		const file = `${basename}.${KINDS[kind].extension}`;
-
-		writeIfChanged(new URL(file, dir), renderModule(kind, name, entry));
-		written.add(file);
-		exports.push(`export * from "./${kind}/${basename}";`);
+	for (const kind of KINDS) {
+		const dir = new URL(`${kind}/`, root);
+		mkdirSync(dir, { recursive: true });
+		for (const f of readdirSync(dir))
+			if (!files.has(`${kind}/${f}`)) rmSync(new URL(f, dir), { recursive: true });
 	}
-
-	removeStale(dir, written);
-	return exports;
-}
-
-/** Source of the module that exports one component or builder */
-function renderModule(kind: Kind, name: string, entry: Entry): string {
-	const { factory, returnType, exportName } = KINDS[kind];
-	const type = entry?.type ?? name;
-	const props = Object.entries(entry?.props ?? {});
-
-	// Generic arguments, e.g. `BreadcrumbListLeaf, { itemListElement: readonly ListItem[] }`
-	let typeArgs = `${type}Leaf`;
-	if (props.length) {
-		typeArgs += `, { ${props.map(([prop, propType]) => `${prop}: ${propType}`).join("; ")} }`;
-	}
-
-	// The Leaf type plus every type the prop overrides refer to, all from schema-dts
-	const imports = new Set([`${type}Leaf`, ...props.flatMap(([, propType]) => typeNames(propType))]);
-
-	return lines(
-		HEADER,
-		`import type { ${[...imports].join(", ")} } from "schema-dts";`,
-		`import { ${factory}, type ${returnType} } from "../core/schema";`,
-		"",
-		`/** https://schema.org/${type} */`,
-		`export const ${exportName(name)}: ${returnType}<${typeArgs}> = ${factory}("${type}");`,
-	);
-}
-
-/** Deletes files in dir that were not just written. Test files are kept. */
-function removeStale(dir: URL, written: Set<string>) {
-	for (const file of readdirSync(dir)) {
-		if (written.has(file) || /\.(test|spec)\./.test(file)) continue;
-		rmSync(new URL(file, dir));
-	}
-}
-
-/** Writes only when the content differs, so unchanged files keep their mtime and watchers stay quiet */
-function writeIfChanged(path: URL, content: string) {
-	let current: string | undefined;
-	try {
-		current = readFileSync(path, "utf8");
-	} catch {
-		// file does not exist yet
-	}
-	if (current !== content) writeFileSync(path, content);
-}
-
-/** Capitalized identifiers in a type expression: `readonly ListItem[]` gives `["ListItem"]` */
-function typeNames(typeExpression: string): string[] {
-	return typeExpression.match(/\b[A-Z]\w*/g) ?? [];
-}
-
-function lowerFirst(text: string): string {
-	return text[0].toLowerCase() + text.slice(1);
-}
-
-/** Joins lines and ends the file with a newline */
-function lines(...content: string[]): string {
-	return content.join("\n") + "\n";
+	for (const [path, content] of files) write(new URL(path, root), content);
 }
 
 if (import.meta.main) generate();

@@ -1,7 +1,11 @@
 {
 	"name": "@ascendi/seo",
 	"version": "0.3.0",
-	"repository": "https://github.com/Ascendi-AS/react-seo",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Ascendi-AS/react-seo.git",
+		"directory": "src"
+	},
 	"description": "",
 	"license": "MIT",
 	"publishConfig": {
@@ -14,12 +18,12 @@
 	],
 	"scripts": {
 		"generate": "node generate.ts",
-		"pretest": "pnpm generate",
 		"test": "vitest",
 		"build": "tsdown",
 		"pretypecheck": "pnpm generate",
 		"typecheck": "tsc --noEmit",
-		"prepublishOnly": "pnpm typecheck && pnpm build"
+		"lint:package": "publint --strict && attw --pack . --ignore-rules cjs-resolves-to-esm",
+		"prepublishOnly": "pnpm typecheck && pnpm test --run && pnpm build && pnpm lint:package"
 	},
 	"exports": {
 		".": "./dist/index.js",
@@ -29,8 +33,11 @@
 		"react": ">=18"
 	},
 	"devDependencies": {
+		"@arethetypeswrong/cli": "catalog:",
 		"@types/node": "catalog:",
 		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"publint": "catalog:",
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"tsdown": "^0.23.8",
