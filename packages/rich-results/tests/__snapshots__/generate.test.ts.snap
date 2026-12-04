@@ -2,28 +2,28 @@
 
 exports[`renderSchema > renders the fixture 1`] = `
 {
-  "builders/listItem.ts": "// Generated from schema.yaml. Do not edit.
+  "builders/ListItem.ts": "// Generated from schema.yaml. Do not edit.
 import type { ListItemLeaf } from "schema-dts";
 import { createSchemaBuilder, type SchemaBuilder } from "../core/schema";
 
 /** https://schema.org/ListItem */
 export const listItem: SchemaBuilder<ListItemLeaf, { position: number }> = createSchemaBuilder("ListItem");
 ",
-  "builders/person.ts": "// Generated from schema.yaml. Do not edit.
+  "builders/Person.ts": "// Generated from schema.yaml. Do not edit.
 import type { PersonLeaf } from "schema-dts";
 import { createSchemaBuilder, type SchemaBuilder } from "../core/schema";
 
 /** https://schema.org/Person */
 export const person: SchemaBuilder<PersonLeaf> = createSchemaBuilder("Person");
 ",
-  "components/article.tsx": "// Generated from schema.yaml. Do not edit.
+  "components/Article.tsx": "// Generated from schema.yaml. Do not edit.
 import type { ArticleLeaf } from "schema-dts";
 import { createSchemaComponent, type SchemaComponent } from "../core/schema";
 
 /** https://schema.org/Article */
 export const Article: SchemaComponent<ArticleLeaf> = createSchemaComponent("Article");
 ",
-  "components/breadcrumb.tsx": "// Generated from schema.yaml. Do not edit.
+  "components/Breadcrumb.tsx": "// Generated from schema.yaml. Do not edit.
 import type { BreadcrumbListLeaf, ListItem } from "schema-dts";
 import { createSchemaComponent, type SchemaComponent } from "../core/schema";
 
@@ -31,10 +31,10 @@ import { createSchemaComponent, type SchemaComponent } from "../core/schema";
 export const Breadcrumb: SchemaComponent<BreadcrumbListLeaf, { itemListElement: readonly ListItem[] }> = createSchemaComponent("BreadcrumbList");
 ",
   "index.ts": "// Generated from schema.yaml. Do not edit.
-export * from "./builders/listItem";
-export * from "./builders/person";
-export * from "./components/article";
-export * from "./components/breadcrumb";
+export * from "./builders/ListItem";
+export * from "./builders/Person";
+export * from "./components/Article";
+export * from "./components/Breadcrumb";
 ",
 }
 `;
