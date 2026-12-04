@@ -1,5 +1,5 @@
 <picture>
-    <img alt="structured data explainer from google.com" width="100%" src="../.github/docs/structured-data-explainer.png.avif" />
+    <img alt="structured data explainer from google.com" width="100%" src="./.docs/structured-data-explainer.png.webp" />
 </picture>
 
 # Rich SEO Results
@@ -38,3 +38,4 @@ function App() {
 ## Future Work
 [ ] Zero-cost warnings for missing recommended props (NODE_ENV === "development" only)
 [ ] Handle multiple breadcrumb paths: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb#html_example
+[ ] Support the math solver type
