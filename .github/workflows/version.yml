@@ -1,0 +1,25 @@
+name: Version
+
+# PRs into main only: every package the PR changes must have a higher version than on main,
+# so merging always has something new to publish (see release.yml)
+on:
+  pull_request:
+    branches: [main]
+    # "edited" also covers changing the PR's base branch
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    # Required status check on main: keep this name in sync with the ruleset
+    name: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the base branch's history, to diff against it
+      - run: .github/scripts/check-version-bump.sh "origin/$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}
