@@ -5,7 +5,7 @@
     "build": "pnpm -r --filter \"./packages/*\" build",
     "test": "pnpm -r --filter \"./packages/*\" test --run",
     "check": "pnpm -r --filter \"./packages/*\" check",
-    "changeset": "changeset",
+    "bump": "changeset add && changeset version",
     "next": "pnpm --filter next-16 dev",
     "react": "pnpm --filter react-19 dev"
   },

@@ -1,17 +1,17 @@
 name: CI
 
+# Runs on every branch except main; the result shows on (and gates) PRs into main,
+# since checks belong to the branch's head commit
 on:
   push:
     branches-ignore: [main]
-  pull_request:
-  # Also started by release.yml for the "Version Packages" PR
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event_name }}-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -24,3 +24,10 @@ jobs:
       - uses: ./.github/actions/setup
       # Typecheck, tests, build and package lint for every package in packages/*
       - run: pnpm check
+      # Versions are bumped in the PR, so main never has to be committed to by CI
+      - name: No unversioned changesets
+        run: |
+          if ls .changeset/*.md | grep -v README.md; then
+            echo "::error::Unversioned changesets found. Run 'pnpm changeset version' and commit the result."
+            exit 1
+          fi

@@ -9,14 +9,18 @@ pnpm check   # typecheck, test, build and package lint for every package
 
 ## Branches
 
-`main` only accepts pull requests, and only when the `test` check (`.github/workflows/ci.yml`) passes. Every other branch runs the same check on push.
+Push to any branch other than `main` and CI runs the `test` check (`.github/workflows/ci.yml`). `main` only accepts pull requests, and only once `test` passes on the PR's branch; you merge your own PR.
 
 ## Releasing
 
-Versions and changelogs are managed with [Changesets](https://changesets.dev); nothing is published by hand.
+Every update to `main` publishes the packages whose version isn't on npm yet (`.github/workflows/release.yml`), with provenance and a GitHub release. Nothing is published by hand.
 
-1. In your PR, run `pnpm changeset`, pick the packages you changed and the bump (patch/minor/major), and commit the generated `.changeset/*.md` file. Changes that shouldn't be released (docs, CI, examples) need no changeset.
-2. When the PR is merged, the release workflow opens (or updates) a **Version Packages** PR that bumps the versions and writes the changelogs.
-3. When the Version Packages PR is merged, the changed packages are published to npm, with provenance, and tagged with a GitHub release.
+To release a change, run this in your branch before opening the PR and commit the result:
+
+```sh
+pnpm bump
+```
+
+It asks which packages changed and how (patch/minor/major), then bumps their versions and writes their `CHANGELOG.md`. Changes that shouldn't be released (docs, CI, examples) skip this step. CI fails if a changeset was added without being versioned (`pnpm changeset version` fixes that).
 
 Publishing uses npm trusted publishing, so no npm token is stored in GitHub. A **new** package has to be published once by hand, after which it's linked on npmjs.com under *Settings → Trusted publisher → GitHub Actions* (organization `Ascendi-AS`, repository `react-seo`, workflow `release.yml`).
