@@ -4,7 +4,7 @@
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/Ascendi-AS/react-seo.git",
-		"directory": "src"
+		"directory": "packages/rich-results"
 	},
 	"description": "",
 	"keywords": ["seo", "react", "nextjs"],
@@ -24,7 +24,8 @@
 		"pretypecheck": "pnpm generate",
 		"typecheck": "tsc --noEmit",
 		"lint:package": "publint --strict && attw --pack . --ignore-rules cjs-resolves-to-esm",
-		"prepublishOnly": "pnpm typecheck && pnpm test --run && pnpm build && pnpm lint:package"
+		"check": "pnpm typecheck && vitest run && pnpm build && pnpm lint:package",
+		"prepublishOnly": "pnpm check"
 	},
 	"exports": {
 		".": "./dist/index.js",

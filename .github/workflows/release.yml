@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions: {} # each job sets its own
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  select-mode:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          cache: false
+      # "version" when there are changesets, "publish" when there are unpublished versions, else "none"
+      - id: mode
+        uses: changesets/action/select-mode@v2
+
+  version:
+    needs: select-mode
+    if: needs.select-mode.outputs.mode == 'version'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # version commit
+      pull-requests: write # "Version Packages" PR
+      actions: write # start CI on that PR
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          cache: false
+      - uses: changesets/action/version@v2
+      # Pushes made with GITHUB_TOKEN don't trigger workflows, but a dispatch does,
+      # and its "test" check counts as the PR's required check
+      - run: gh workflow run ci.yml --ref changeset-release/main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
+  publish:
+    needs: select-mode
+    if: needs.select-mode.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # git tags and GitHub releases
+      id-token: write # npm trusted publishing (no token stored)
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          cache: false
+      - run: npm install -g npm@latest # trusted publishing needs npm >= 11.5.1
+      # Runs `changeset publish`; each package's prepublishOnly runs its full check first
+      - uses: changesets/action/publish@v2

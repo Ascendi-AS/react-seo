@@ -1,0 +1,22 @@
+name: Setup
+description: Install Node.js, pnpm (version from package.json "packageManager") and dependencies
+
+inputs:
+  cache:
+    description: Cache the pnpm store. Release jobs turn this off to avoid cache poisoning.
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    # Node 24: generate.ts relies on built-in type stripping and import.meta.main
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+
+    - uses: pnpm/action-setup@v6
+      with:
+        cache: ${{ inputs.cache }}
+
+    - run: pnpm install --frozen-lockfile
+      shell: bash
