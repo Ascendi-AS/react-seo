@@ -3,7 +3,8 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
-import { Article } from '@ascendi/seo'
+
+import { Article, Breadcrumb, listItem, person } from '@ascendi/seo'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -11,7 +12,25 @@ function App() {
   return (
     <>
       <Article
-        headline={"My Headline"}
+          headline={"Title of a News Article"}
+          image={[
+            "https://example.com/photos/1x1/photo.jpg",
+            "https://example.com/photos/4x3/photo.jpg",
+            "https://example.com/photos/16x9/photo.jpg"
+          ]}
+          datePublished={"2024-01-05T08:00:00+08:00"}
+          dateModified={"2024-01-05T08:00:00+08:00"}
+          author={[
+            person({ name: "Jane Doe", url: "https://example.com/profile/janedoe123"}),
+            person({ name: "John Doe", url: "https://example.com/profile/johndoe123"}),
+          ]}
+      />
+      <Breadcrumb
+        itemListElement={[
+          listItem({ position: 1, name: "Books", item: "https://example.com/books" }),
+          listItem({ position: 2, name: "Science Fiction", item: "https://example.com/books/sciencefiction" }),
+          listItem({ position: 3, name: "Award Winners" }),
+        ]}
       />
       <section id="center">
         <div className="hero">

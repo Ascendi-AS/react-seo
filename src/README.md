@@ -1,20 +1,37 @@
 # Rich SEO Results
 
 ## Basic Usage
+A good place to start is [google's guide](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) to see recommended
 
-### React
-```typescript
-import { Article } from '@ascendi/seo'
+```javascript
+import { NewsArticle, Person } from '@ascendi/seo'
 
-<Article
-    title="Some Title"
-/>
+function App() {
+    // Example equivalent to https://developers.google.com/search/docs/appearance/structured-data/article
+    return (
+        <>
+            <title>Title of a News Article</title>
+            <NewsArticle
+                headline={"Title of a News Article"}
+                image={[
+                    "https://example.com/photos/1x1/photo.jpg",
+                    "https://example.com/photos/4x3/photo.jpg",
+                    "https://example.com/photos/16x9/photo.jpg"
+                ]}
+                datePublished={"2024-01-05T08:00:00+08:00"}
+                dateModified={"2024-01-05T08:00:00+08:00"}
+                author={[
+                    person({ name: "Jane Doe", url: "https://example.com/profile/janedoe123"}),
+                    person({ name: "John Doe", url: "https://example.com/profile/johndoe123"}),
+                ]}
+            />
+            <h1>My Website</h1>
+        </>
+    )
+}
 ```
 
-### Next.JS
-```typescript
-import { withRichResults } from '@ascendi/seo/next'
-
-
-
-```
+## Future Work
+- Auto generate from file
+- Zero-cost warnings for missing recommended props (NODE_ENV === "development" only)
+- Handle multiple breadcrumb paths: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb#html_example

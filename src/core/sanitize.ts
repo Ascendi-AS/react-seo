@@ -1,11 +1,12 @@
 const ESCAPES: Record<string, string> = {
-  '<': '\\u003c', 
-  '>': '\\u003e', 
-  '&': '\\u0026',
-  '\u2028': '\\u2028', 
-  '\u2029': '\\u2029',
+	'<': '\\u003c', 
+	'>': '\\u003e', 
+	'&': '\\u0026',
+	'\u2028': '\\u2028', 
+	'\u2029': '\\u2029',
 };
 
+/** Simple sanitization */
 export function serializeJsonLd(data: unknown): string {
-  return JSON.stringify(data).replace(/[<>&\u2028\u2029]/g, (c) => ESCAPES[c]);
+	return JSON.stringify(data).replace(/[<>&\u2028\u2029]/g, (c) => ESCAPES[c]);
 }

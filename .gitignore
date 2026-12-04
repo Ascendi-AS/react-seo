@@ -1,2 +1,7 @@
 **/node_modules
 **/dist
+
+# Generated from src/schema.yaml by src/generate.ts
+/src/index.ts
+/src/components/
+/src/builders/
