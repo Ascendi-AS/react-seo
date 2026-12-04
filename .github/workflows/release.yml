@@ -15,11 +15,9 @@ jobs:
       contents: write # git tags and GitHub releases
       id-token: write # npm trusted publishing (no token stored)
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
         with:
           cache: false # avoid cache poisoning in a job that can publish
-      - run: npm install -g npm@latest # trusted publishing needs npm >= 11.5.1
-      # `changeset publish`: publishes every package whose version isn't on npm yet (no-op otherwise).
-      # Each package's prepublishOnly runs its full check first.
-      - uses: changesets/action/publish@v2
+      - run: npm install -g npm@latest
+      - uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
