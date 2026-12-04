@@ -32,6 +32,5 @@ function App() {
 ```
 
 ## Future Work
-- Auto generate from file
 - Zero-cost warnings for missing recommended props (NODE_ENV === "development" only)
 - Handle multiple breadcrumb paths: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb#html_example
