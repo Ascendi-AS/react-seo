@@ -1,7 +1,7 @@
 **/node_modules
 **/dist
 
-# Generated from packages/rich-results/schema.yaml by its generate.ts
-/packages/rich-results/index.ts
-/packages/rich-results/components/
-/packages/rich-results/builders/
+# Generated from packages/seo/schema.yaml by its generate.ts
+/packages/seo/index.ts
+/packages/seo/components/
+/packages/seo/builders/
