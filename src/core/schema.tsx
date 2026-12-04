@@ -17,8 +17,9 @@ export function JsonLd({ data }: { data: object }): JSX.Element {
 /**
  * Insert schema.org structured data as LD-JSON
  * 
- * @returns LD-JSON object
+ * @returns schema as an LD-JSON object (jsx element)
  */
+/*#__NO_SIDE_EFFECTS__*/
 export function createSchemaComponent<T extends Typed>(type: T["@type"]): SchemaComponent<T> {
 	return (props) => <JsonLd data={{ "@context": "https://schema.org", "@type": type, ...props }} />;
 }
@@ -26,8 +27,11 @@ export function createSchemaComponent<T extends Typed>(type: T["@type"]): Schema
 export type SchemaBuilder<T extends Typed> = (props: Omit<T, "@type">) => T;
 
 /**
- * Create helper function 
+ * 
+ * 
+ * @returns schema as a raw object, not a jsx element
  */
+/*#__NO_SIDE_EFFECTS__*/
 export function createSchemaBuilder<T extends Typed>(type: T["@type"]): SchemaBuilder<T> {
 	return (props) => ({ "@type": type, ...props }) as unknown as T;
 }
