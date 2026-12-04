@@ -1,12 +1,12 @@
 {
 	"name": "@ascendi/seo",
-	"version": "0.4.0",
+	"version": "0.4.1",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/Ascendi-AS/react-seo.git",
 		"directory": "packages/rich-results"
 	},
-	"description": "",
+	"description": "Type-safe React components for schema.org structured data (JSON-LD) and Google rich results.",
 	"keywords": ["seo", "react", "nextjs"],
 	"license": "MIT",
 	"publishConfig": {

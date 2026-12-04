@@ -1,9 +1,9 @@
 <picture>
-    <img alt="structured data explainer from google.com" width="100%" src="./.docs/structured-data-explainer.png.webp" />
+    <img alt="structured data explainer from google.com" width="100%" src="https://raw.githubusercontent.com/Ascendi-AS/react-seo/main/.github/docs/structured-data-explainer.png.webp" />
 </picture>
 
 # Rich SEO Results
-React components for structured data (JSON-LD) that helps search engines understand your websites better.
+Type-safe React components for schema.org structured data (JSON-LD) and Google rich results that helps search engines understand your websites better.
 
 ## Basic Usage
 A good place to start is [google's guide](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) to see recommended
