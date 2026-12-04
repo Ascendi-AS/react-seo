@@ -8,9 +8,7 @@ export default defineConfig({
 	dts: true,
 	platform: 'neutral',
 	target: 'es2022',
-	// legacy: also write main/module/types for bundlers without `exports` support (webpack 4)
-	exports: { legacy: true },
+	exports: { legacy: true }, // webpack 4 support
 	checks: { moduleLevelDirective: false },
-	// Regenerate components/, builders/ and index.ts from schema.yaml
-	hooks: { 'build:prepare': generate },
+	hooks: { 'build:prepare': () => generate() },
 })

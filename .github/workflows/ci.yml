@@ -1,0 +1,30 @@
+name: CI
+
+# Runs on every branch except main; the result shows on (and gates) PRs into main
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # Required status check on main: keep this name in sync with the ruleset
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: pnpm check
+      - name: No unversioned changesets
+        run: |
+          if ls .changeset/*.md | grep -v README.md; then
+            echo "::error::Unversioned changesets found. Run 'pnpm changeset version' and commit the result."
+            exit 1
+          fi
